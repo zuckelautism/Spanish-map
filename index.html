@@ -185,8 +185,30 @@ const PHOTOS = {
   ceuta: ["Murallas Reales, Ceuta, España, 2015-12-10, DD 09.JPG", "Murallas Reales de Ceuta"],
   melilla: ["Melilla la vieja.JPG", "Melilla la Vieja"],
 };
-function photoHTML(id){
-  const p=PHOTOS[id]; if(!p)return "";
+// Gerichte (Wikimedia Commons), gleiches Format wie PHOTOS.
+const FOODS = {
+  galicien: ["Polbo á feira.jpg", "Pulpo a feira"],
+  asturien: ["Fabada.jpg", "Fabada asturiana"],
+  kantabrien: ["Sobaos-Pasteleria-2009.jpg", "Sobaos pasiegos"],
+  baskenland: ["Pintxos Donostia 2014.JPG", "Pintxos"],
+  navarra: ["Pimiento piquillo.jpg", "Pimientos del piquillo"],
+  larioja: ["Patatas a la riojana.jpg", "Patatas a la riojana"],
+  castleon: ["Cochinillo de Segovia.jpg", "Cochinillo de Segovia"],
+  extremadura: ["Jamon Iberico de Bellota served.jpg", "Jamón ibérico de bellota"],
+  andalusien: ["Gazpacho andaluz.jpg", "Gazpacho andaluz"],
+  castmancha: ["Pisto manchego.jpg", "Pisto manchego"],
+  madrid: ["Chocolate con churros - San Ginés - Madrid.jpg", "Chocolate con churros"],
+  murcia: ["Paparajotes Murcianos de la Abuela.jpg", "Paparajotes"],
+  valencia: ["Paella valenciana 01.jpg", "Paella valenciana"],
+  aragon: ["TernascoAragonDO-Pierna.JPG", "Ternasco de Aragón"],
+  katalonien: ["Creme catalane.jpg", "Crema catalana"],
+  balearen: ["Ensaimada.JPG", "Ensaimada"],
+  kanaren: ["Papasarrugadas.jpg", "Papas arrugadas"],
+  ceuta: ["Moroccan cuscus, from Casablanca, September 2018.jpg", "Cuscús"],
+  melilla: ["Couscous marocain avec des legumes.jpg", "Cuscús con verduras"],
+};
+function photoHTML(p){
+  if(!p)return "";
   const [file,alt]=p, enc=encodeURIComponent(file);
   return `<figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${enc}?width=800" alt="${alt}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
     <figcaption>${alt} · Bildquelle: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikimedia Commons</a> (Urheber und Lizenz dort)</figcaption></figure>`;
@@ -344,10 +366,10 @@ function select(id){
   const sections=[
     ["Naturaleza y actividades",info.nature],["Gastronomía",info.food],
     ["Idiomas",info.language],["Lugares turísticos",info.places],["Gobierno",info.government]
-  ].filter(([,value])=>value).map(([heading,value])=>`<section class="region-info"><h3>${heading}</h3><p>${value}</p></section>`).join("");
+  ].filter(([,value])=>value).map(([heading,value])=>`<section class="region-info"><h3>${heading}</h3><p>${value}</p>${heading==="Gastronomía"?photoHTML(FOODS[id]):""}</section>`).join("");
   card.innerHTML=`<div lang="es"><span class="tag">${cities.length?"Comunidad autónoma":"Ciudad autónoma"}</span>
     <h2 id="region-name"><span class="dot" aria-hidden="true" style="background:${r.color}"></span>${name}</h2>
-    ${photoHTML(id)}
+    ${photoHTML(PHOTOS[id])}
     <section class="region-info"><h3>Información general</h3><p>${text}</p></section>
     ${official}${capital}${others}${sections}</div>${inset}`;
   card.hidden=false; card.scrollTop=0; placeCard();
