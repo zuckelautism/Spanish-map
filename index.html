@@ -85,6 +85,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--sea2);color:var(
 #menu button{text-align:left}
 #menu small{display:block}
 .card .photo{margin:8px 0 0}.card .photo img{display:block;width:100%;height:auto;max-height:200px;object-fit:cover;border-radius:12px;background:var(--line)}.card .photo figcaption{font-size:.74rem;color:var(--muted);margin-top:4px;line-height:1.4}.card .photo figcaption a{color:inherit}
+#langBtn{top:auto;left:var(--left);bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .card .inset{color:var(--muted)}
 @media(max-width:360px){#toolbar .btn{padding-inline:8px}}
 
@@ -133,6 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--sea2);color:var(
   </aside>
   <section class="card" id="card" aria-labelledby="region-name" tabindex="0" hidden></section>
   <div id="tip"></div>
+  <button class="btn" id="langBtn" type="button" lang="de" aria-label="Auf Deutsch anzeigen">Deutsch</button>
 </div>
 <script>
 // Kartenpfade und Farben
@@ -209,9 +211,41 @@ const FOODS = {
 };
 function photoHTML(p){
   if(!p)return "";
-  const [file,alt]=p, enc=encodeURIComponent(file);
+  const [file,alt0]=p, T=STR[LANG], alt=LANG==="de"?(ALT_DE[alt0]||alt0):alt0, enc=encodeURIComponent(file);
   return `<figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${enc}?width=800" alt="${alt}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
-    <figcaption>${alt} · Bildquelle: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikimedia Commons</a> (Urheber und Lizenz dort)</figcaption></figure>`;
+    <figcaption>${alt} · ${T.src}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikimedia Commons</a> ${T.lic}</figcaption></figure>`;
+}
+let LANG="es";
+try{if(localStorage.getItem("spanish-map-lang")==="de")LANG="de"}catch(e){}
+const STR={
+  es:{tag1:"Comunidad autónoma",tag2:"Ciudad autónoma",general:"Información general",nature:"Naturaleza y actividades",food:"Gastronomía",language:"Idiomas",places:"Lugares turísticos",government:"Gobierno",capital:"Capital",capitals:"Capitales",seat:"Sede del gobierno",others:"Otras ciudades",and:" y ",src:"Fuente de la imagen",lic:"(autor y licencia allí)"},
+  de:{tag1:"Autonome Gemeinschaft",tag2:"Autonome Stadt",general:"Allgemeines",nature:"Natur und Aktivitäten",food:"Küche",language:"Sprachen",places:"Sehenswürdigkeiten",government:"Regierung",capital:"Hauptstadt",capitals:"Hauptstädte",seat:"Regierungssitz",others:"Weitere Städte",and:" und ",src:"Bildquelle",lic:"(Urheber und Lizenz dort)"}
+};
+// Deutsche Bildbeschreibungen (Schlüssel = spanische Beschreibung)
+const ALT_DE={"Catedral de Santiago de Compostela":"Kathedrale von Santiago de Compostela","Lagos de Covadonga":"Seen von Covadonga","Bisonte de la Cueva de Altamira":"Bison in der Höhle von Altamira","Museo Guggenheim de Bilbao":"Guggenheim-Museum Bilbao","Bodega en Haro":"Bodega in Haro","Acueducto de Segovia":"Aquädukt von Segovia","Basílica del Pilar de Zaragoza":"Basilika del Pilar in Saragossa","Sagrada Familia en Barcelona":"Sagrada Família in Barcelona","Palacio Real de Madrid":"Königspalast in Madrid","Casas Colgadas de Cuenca":"Hängende Häuser von Cuenca","Teatro romano de Mérida":"Römisches Theater von Mérida","Ciudad de las Artes y las Ciencias":"Stadt der Künste und der Wissenschaften","Catedral de Murcia":"Kathedrale von Murcia","La Alhambra de Granada":"Die Alhambra in Granada","Dalt Vila en Ibiza":"Dalt Vila auf Ibiza","Roques de García en el Parque Nacional del Teide":"Roques de García im Nationalpark Teide","Murallas Reales de Ceuta":"Königliche Mauern von Ceuta","Melilla la Vieja":"Melilla la Vieja (Altstadt)","Pulpo a feira":"Pulpo a feira (Oktopus)","Fabada asturiana":"Fabada asturiana (Bohneneintopf)","Sobaos pasiegos":"Sobaos pasiegos (Kuchen)","Pimientos del piquillo":"Pimientos del piquillo (Paprika)","Patatas a la riojana":"Patatas a la riojana (Kartoffeleintopf)","Cochinillo de Segovia":"Cochinillo de Segovia (Spanferkel)","Jamón ibérico de bellota":"Jamón ibérico de bellota (Eichelmast-Schinken)","Gazpacho andaluz":"Gazpacho andaluz (kalte Gemüsesuppe)","Pisto manchego":"Pisto manchego (Gemüsepfanne)","Chocolate con churros":"Churros mit Schokolade","Paparajotes":"Paparajotes (frittierte Zitronenblätter)","Ternasco de Aragón":"Ternasco de Aragón (Lammfleisch)","Ensaimada":"Ensaimada (Hefegebäck)","Papas arrugadas":"Papas arrugadas (Runzelkartoffeln)","Cuscús":"Couscous","Cuscús con verduras":"Couscous mit Gemüse"};
+let REGION_INFO_DE={};
+fetch("./region-info.de.json").then(r=>{if(!r.ok)throw Error("sin datos");return r.json()})
+  .then(data=>{REGION_INFO_DE=data;if(selected&&LANG==="de")select(selected);})
+  .catch(()=>{REGION_INFO_DE={};});
+// Sprachknopf unten links: wechselt die Sprache der Infokarten
+const langBtn=document.getElementById("langBtn");
+function applyLang(){
+  const de=LANG==="de";
+  langBtn.textContent=de?"Español":"Deutsch";
+  langBtn.lang=de?"es":"de";
+  langBtn.setAttribute("aria-label",de?"Mostrar en español":"Auf Deutsch anzeigen");
+}
+langBtn.onclick=()=>{
+  LANG=LANG==="de"?"es":"de";
+  try{localStorage.setItem("spanish-map-lang",LANG)}catch(e){}
+  applyLang();
+  if(selected)select(selected);
+};
+applyLang();
+// Auf schmalen Bildschirmen steht die Karte unten: Knopf darüber schieben
+function liftLang(){
+  const lift=!card.hidden&&!wrap.classList.contains("side");
+  langBtn.style.bottom=lift?`calc(${card.offsetHeight}px + 24px + env(safe-area-inset-bottom,0px))`:"";
 }
 let REGION_INFO={};
 fetch("./region-info.json").then(r=>{if(!r.ok)throw Error("No se pudo cargar la información");return r.json()})
@@ -224,6 +258,7 @@ const toolbar=$("toolbar");
 function positionPanels(){wrap.style.setProperty("--panel-top",toolbar.offsetTop+toolbar.offsetHeight+8+"px")}
 new ResizeObserver(positionPanels).observe(toolbar);
 positionPanels();
+new ResizeObserver(liftLang).observe(card);
 function mk(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e}
 let svgWidth=svg.clientWidth||innerWidth;
 const cw=()=>svgWidth;
@@ -329,6 +364,7 @@ function placeCard(){
   wrap.classList.toggle("side",side);
   card.style.width=width+"px";
   card.style.left=(side?W-width-right:left)+"px";
+  liftLang();
   card.style.top=side?Math.max(toolbar.offsetTop+toolbar.offsetHeight+8,(H-card.offsetHeight)/2)+"px":"";
 }
 function boxFor(id){
@@ -352,25 +388,25 @@ function mark(id,u){
 }
 function select(id){
   selected=id; tip.style.opacity=0; setMenu(false); setTools(false);
-  const r=REGIONS[id], [name, lessonText]=LESSON[id], info=REGION_INFO[id]||{};
-  const text=info.general||lessonText;
+  const r=REGIONS[id], [name, lessonText]=LESSON[id], info=(LANG==="de"?REGION_INFO_DE:REGION_INFO)[id]||{}, T=STR[LANG];
+  const text=info.general||lessonText, title=LANG==="de"?r.name:name;
   const cities=(CITIES[id]||[]).map(([city])=>city);
   const capitalCount=id==="kanaren"?2:1;
-  const capitalLabel=id==="kanaren"?"Capitales":id==="castleon"||id==="baskenland"?"Sede del gobierno":"Capital";
-  const capital=cities.length?`<p><strong>${capitalLabel}</strong> · ${cities.slice(0,capitalCount).join(" y ")}</p>`:"";
-  const others=cities.length>capitalCount?`<p><strong>Otras ciudades</strong> · ${cities.slice(capitalCount).join(", ")}</p>`:"";
+  const capitalLabel=id==="kanaren"?T.capitals:id==="castleon"||id==="baskenland"?T.seat:T.capital;
+  const capital=cities.length?`<p><strong>${capitalLabel}</strong> · ${cities.slice(0,capitalCount).join(T.and)}</p>`:"";
+  const others=cities.length>capitalCount?`<p><strong>${T.others}</strong> · ${cities.slice(capitalCount).join(", ")}</p>`:"";
   const official=id==="valencia"?'<p><span lang="ca-valencia">Comunitat Valenciana</span></p>':
     id==="balearen"?'<p><span lang="ca">Illes Balears</span></p>':"";
   const inset=id==="kanaren"?'<p class="inset" lang="de">Versetzter Kartenausschnitt. Entfernungen zum Festland sind nicht maßstabsgetreu.</p>':"";
   card.style.borderLeftColor=r.color;
   const sections=[
-    ["Naturaleza y actividades",info.nature],["Gastronomía",info.food],
-    ["Idiomas",info.language],["Lugares turísticos",info.places],["Gobierno",info.government]
-  ].filter(([,value])=>value).map(([heading,value])=>`<section class="region-info"><h3>${heading}</h3><p>${value}</p>${heading==="Gastronomía"?photoHTML(FOODS[id]):""}</section>`).join("");
-  card.innerHTML=`<div lang="es"><span class="tag">${cities.length?"Comunidad autónoma":"Ciudad autónoma"}</span>
-    <h2 id="region-name"><span class="dot" aria-hidden="true" style="background:${r.color}"></span>${name}</h2>
+    [T.nature,info.nature],[T.food,info.food],
+    [T.language,info.language],[T.places,info.places],[T.government,info.government]
+  ].filter(([,value])=>value).map(([heading,value])=>`<section class="region-info"><h3>${heading}</h3><p>${value}</p>${heading===T.food?photoHTML(FOODS[id]):""}</section>`).join("");
+  card.innerHTML=`<div lang="${LANG}"><span class="tag">${cities.length?T.tag1:T.tag2}</span>
+    <h2 id="region-name"><span class="dot" aria-hidden="true" style="background:${r.color}"></span>${title}</h2>
     ${photoHTML(PHOTOS[id])}
-    <section class="region-info"><h3>Información general</h3><p>${text}</p></section>
+    <section class="region-info"><h3>${T.general}</h3><p>${text}</p></section>
     ${official}${capital}${others}${sections}</div>${inset}`;
   card.hidden=false; card.scrollTop=0; placeCard();
   const bx=boxFor(id); mark(id,bx[2]/cw());

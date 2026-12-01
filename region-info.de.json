@@ -1,0 +1,154 @@
+{
+  "galicien": {
+    "general": "Liegt im Nordwesten Spaniens. Die Hauptstadt ist Santiago de Compostela, und es gibt vier Provinzen: A Coruña, Lugo, Ourense und Pontevedra.",
+    "nature": "Atlantikküste, Berge und Wälder. Man kann wandern und surfen sowie die Rías Baixas und den Nationalpark der Atlantischen Inseln besuchen.",
+    "food": "Pulpo a feira, empanada gallega, caldo gallego und tarta de Santiago.",
+    "language": "Kastilisch (Spanisch) und Galicisch sind Amtssprachen. Galicisch ist eine romanische Sprache, die zu Galicien gehört.",
+    "places": "Santiago de Compostela und seine Kathedrale; Herkulesturm in A Coruña; Cíes-Inseln; Ribeira Sacra.",
+    "government": "Die Xunta de Galicia leitet die Gemeinschaft. Sie ist zuständig für Bildung, Gesundheit, Verkehr, Kultur und wirtschaftliche Entwicklung."
+  },
+  "asturien": {
+    "general": "Liegt im Norden Spaniens, zwischen dem Kantabrischen Meer und dem Kantabrischen Gebirge. Die Hauptstadt ist Oviedo, und es ist eine Gemeinschaft mit nur einer Provinz.",
+    "nature": "Es gibt Küste, Berge und Wälder. Besonders bekannt sind die Picos de Europa und die Seen von Covadonga. Man kann wandern, Rad fahren, surfen und Kajak fahren.",
+    "food": "Fabada asturiana, cachopo, asturische Käsesorten und arroz con leche.",
+    "language": "Kastilisch ist Amtssprache. Außerdem spricht man Asturisch (bable), eine geschützte traditionelle Sprache.",
+    "places": "Oviedo und seine Kathedrale; Gijón; Seen von Covadonga; Nationalpark Picos de Europa.",
+    "government": "Die Regierung des Fürstentums Asturien ist zuständig für Bildung, Gesundheit, Wirtschaft, Kultur und Umwelt."
+  },
+  "kantabrien": {
+    "general": "Liegt im Norden Spaniens am Kantabrischen Meer. Die Hauptstadt ist Santander, und es ist eine Gemeinschaft mit nur einer Provinz.",
+    "nature": "Es gibt Strände, Klippen, Täler und Berge. Besonders bekannt sind die Picos de Europa und der Naturpark Cabárceno. Man kann wandern, surfen und Höhlen erkunden.",
+    "food": "Cocido montañés, sobaos pasiegos, quesada pasiega und Sardellen aus Santoña.",
+    "language": "Amtssprache ist Kastilisch. Traditionelle kantabrische Sprachvarianten und Wörter sind erhalten geblieben.",
+    "places": "Santander und die Halbinsel La Magdalena; Höhle von Altamira; Santillana del Mar; Park von Cabárceno.",
+    "government": "Die Regierung von Kantabrien ist zuständig für Bildung, Gesundheit, Wirtschaft, Tourismus und den Schutz des Naturerbes."
+  },
+  "baskenland": {
+    "general": "Liegt im Norden Spaniens. Der Verwaltungssitz ist Vitoria-Gasteiz, und die Region besteht aus Álava, Bizkaia und Gipuzkoa.",
+    "nature": "Es gibt grüne Berge, Wälder, Strände und Klippen. Man kann wandern, surfen und Rad fahren. Besonders bekannt sind Urdaibai und der Park von Gorbeia.",
+    "food": "Pintxos, bacalao al pil-pil, marmitako, gildas und baskischer Käsekuchen.",
+    "language": "Kastilisch und Baskisch (Euskera) sind Amtssprachen. Baskisch ist eine sehr alte Sprache, die nicht zur Familie der romanischen Sprachen gehört.",
+    "places": "Guggenheim-Museum Bilbao; Strand La Concha; San Juan de Gaztelugatxe; Vitoria-Gasteiz; Gernika.",
+    "government": "Die Baskische Regierung (Eusko Jaurlaritza) wird von einem Lehendakari geleitet. Sie ist unter anderem für Bildung, Gesundheit, Verkehr und Kultur zuständig."
+  },
+  "navarra": {
+    "general": "Liegt im Norden Spaniens. Die Hauptstadt ist Pamplona, und es ist eine Gemeinschaft mit nur einer Provinz. Navarra grenzt an Frankreich, Aragonien, La Rioja und das Baskenland.",
+    "nature": "Es gibt Pyrenäen, Wälder, Flüsse und halbwüstenartige Landschaften. Besonders bekannt sind der Urwald von Irati und die Bardenas Reales. Man kann wandern, Rad fahren und Ski fahren.",
+    "food": "Pimientos del piquillo, pochas, chistorra, Roncal-Käse und Spargel.",
+    "language": "Kastilisch ist in ganz Navarra Amtssprache. Baskisch ist ebenfalls Amtssprache, und zwar in den Gebieten, die das Gesetz dafür festlegt.",
+    "places": "Pamplona und das Fest San Fermín; Bardenas Reales; Königspalast von Olite; Urwald von Irati; Kloster Leyre.",
+    "government": "Die Regierung von Navarra übt die Zuständigkeiten der Foralgemeinschaft aus, zum Beispiel Bildung, Gesundheit, Sozialdienste und Wirtschaft."
+  },
+  "larioja": {
+    "general": "Liegt im Norden Spaniens. Die Hauptstadt ist Logroño, und es ist eine Autonome Gemeinschaft mit nur einer Provinz.",
+    "nature": "Es gibt Weinberge, Berge, Wälder und Flüsse. Besonders bekannt sind die Sierra de Cebollera und die Landschaften im Ebrotal. Man kann wandern und Rad fahren.",
+    "food": "Patatas a la riojana, chuletillas al sarmiento, gefüllte Paprika und Saisongemüse. Die Region ist berühmt für ihre Weine.",
+    "language": "Amtssprache ist Kastilisch. San Millán de la Cogolla ist mit den ersten schriftlichen Zeugnissen des Kastilischen verbunden.",
+    "places": "Klöster von San Millán de la Cogolla; Calle Laurel in Logroño; Haro und seine Weinkellereien (Bodegas); Santo Domingo de la Calzada; Ezcaray.",
+    "government": "Die Regierung von La Rioja ist zuständig für Bildung, Gesundheit, Landwirtschaft, Wirtschaft, Kultur, Tourismus und Umwelt."
+  },
+  "castleon": {
+    "general": "Liegt im Nordwesten und im Landesinneren Spaniens. Der Verwaltungssitz ist Valladolid, und die Region besteht aus neun Provinzen.",
+    "nature": "Es gibt weite Ebenen, Berge, Flüsse und Naturräume. Man kann wandern, Rad fahren, Ski fahren und Vögel beobachten.",
+    "food": "Lechazo asado, morcilla de Burgos, cochinillo de Segovia, sopa castellana und Käse.",
+    "language": "Amtssprache ist Kastilisch, dessen historische Entwicklung eng mit dieser Region verbunden ist.",
+    "places": "Aquädukt von Segovia; Kathedrale von Burgos; Stadtmauern von Ávila; Universität Salamanca; Las Médulas.",
+    "government": "Die Junta de Castilla y León leitet die Gemeinschaft und ist zuständig für Bildung, Gesundheit, Verkehr, Kultur und ländliche Entwicklung."
+  },
+  "extremadura": {
+    "general": "Liegt im Westen Spaniens und grenzt an Portugal. Die Hauptstadt ist Mérida, und die Region besteht aus Cáceres und Badajoz.",
+    "nature": "Es gibt Dehesas (Weideeichenwälder), Flüsse, Stauseen und Berge. Monfragüe ist berühmt für seine Vögel. Man kann wandern, Rad fahren und Tiere beobachten.",
+    "food": "Jamón ibérico de bellota, migas extremeñas, torta del Casar und caldereta de cordero.",
+    "language": "Amtssprache ist Kastilisch. In einigen Orten haben sich traditionelle Varietäten wie Extremeño und Fala erhalten.",
+    "places": "Römisches Theater von Mérida; Altstadt von Cáceres; Trujillo; Nationalpark Monfragüe; Guadalupe.",
+    "government": "Die Junta de Extremadura ist zuständig für Bildung, Gesundheit, Landwirtschaft, Wirtschaft, Kultur und ländliche Entwicklung."
+  },
+  "andalusien": {
+    "general": "Liegt im Süden Spaniens. Die Hauptstadt ist Sevilla, und es gibt acht Provinzen: Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga und Sevilla.",
+    "nature": "Es gibt Strände am Mittelmeer und am Atlantik, Berge und Naturparks. Besonders bekannt sind die Sierra Nevada, Doñana und Cabo de Gata. Man kann wandern, Ski fahren und Wassersport treiben.",
+    "food": "Gazpacho, salmorejo, pescaíto frito, jamón ibérico und flamenquín.",
+    "language": "Amtssprache ist Kastilisch. Das Andalusische hat verschiedene Akzente und regionale Merkmale.",
+    "places": "Alhambra in Granada; Mezquita-Catedral von Córdoba; Giralda und Alcázar von Sevilla; weiße Dörfer; Nationalpark Doñana.",
+    "government": "Die Junta de Andalucía leitet die Gemeinschaft und ist zuständig für Bildung, Gesundheit, Verkehr, Kultur, Tourismus und Umwelt."
+  },
+  "castmancha": {
+    "general": "Liegt im Zentrum Spaniens. Die Hauptstadt ist Toledo, und es gibt fünf Provinzen: Albacete, Ciudad Real, Cuenca, Guadalajara und Toledo.",
+    "nature": "Es gibt Ebenen, Berge, Wälder und Lagunen. Besonders bekannt sind die Lagunen von Ruidera, Cabañeros und die Quelle des Río Mundo. Man kann wandern und Rad fahren.",
+    "food": "Pisto manchego, queso manchego, migas, gazpacho manchego und Marzipan aus Toledo.",
+    "language": "Amtssprache ist Kastilisch. Die Region ist eng mit dem Roman Don Quijote de la Mancha verbunden.",
+    "places": "Toledo; Hängende Häuser (Casas Colgadas) von Cuenca; Windmühlen von Consuegra; Ciudad Encantada; Archäologischer Park Segóbriga.",
+    "government": "Die Junta de Comunidades de Castilla-La Mancha ist zuständig für Bildung, Gesundheit, Landwirtschaft, Wirtschaft, Kultur und Umwelt."
+  },
+  "madrid": {
+    "general": "Liegt im Zentrum Spaniens. Die Hauptstadt ist Madrid, die zugleich die Hauptstadt des Landes ist. Es ist eine Gemeinschaft mit nur einer Provinz und eine der bevölkerungsreichsten Regionen.",
+    "nature": "Hier gibt es Stadtparks, Wälder und Berge. Die Sierra de Guadarrama bietet Wanderwege und Wintersport. Der Retiro ist einer der bekanntesten Parks.",
+    "food": "Cocido madrileño, bocadillo de calamares, churros con chocolate und callos a la madrileña.",
+    "language": "Amtssprache ist Kastilisch. In der Region werden wegen ihrer kulturellen Vielfalt auch viele andere Sprachen gesprochen.",
+    "places": "Königspalast; Prado-Museum; Retiro-Park; Puerta del Sol; Kloster El Escorial; Alcalá de Henares.",
+    "government": "Die Regierung der Gemeinschaft Madrid ist zuständig für Bildung, Gesundheit, öffentlichen Nahverkehr, Wirtschaft, Kultur und Sozialdienste."
+  },
+  "murcia": {
+    "general": "Liegt im Südosten Spaniens am Mittelmeer. Die Hauptstadt ist Murcia, und es ist eine Gemeinschaft mit nur einer Provinz.",
+    "nature": "Es gibt Strände, Berge, Naturparks und Gemüsegärten (huertas). Besonders bekannt sind das Mar Menor, Calblanque und die Sierra Espuña. Man kann wandern, Kajak fahren, segeln und Rad fahren.",
+    "food": "Zarangollo, caldero del Mar Menor, pastel de carne, paparajotes sowie Obst und Gemüse aus der Huerta.",
+    "language": "Amtssprache ist Kastilisch. In der Region spricht man mit eigenen Merkmalen, die als habla murciana bekannt sind.",
+    "places": "Kathedrale von Murcia; Römisches Theater von Cartagena; Burg von Lorca; Mar Menor; Regionalpark Calblanque.",
+    "government": "Die Regierung der Region Murcia ist zuständig für Bildung, Gesundheit, Landwirtschaft, Wirtschaft, Kultur, Tourismus und Umweltschutz."
+  },
+  "valencia": {
+    "general": "Liegt im Osten Spaniens am Mittelmeer. Die Hauptstadt ist Valencia, und es gibt drei Provinzen: Alicante, Castellón und Valencia.",
+    "nature": "Es gibt Strände, Berge, Wälder und Feuchtgebiete. Besonders bekannt sind die Costa Blanca, die Albufera und die Bergketten im Landesinneren. Man kann wandern, Kajak fahren, schwimmen und Rad fahren.",
+    "food": "Paella valenciana, horchata con fartons, fideuà und Turrón aus Alicante.",
+    "language": "Kastilisch und Valencianisch sind Amtssprachen. Valencianisch ist eine Varietät des Katalanischen und wird in Bildung und Verwaltung verwendet.",
+    "places": "Stadt der Künste und der Wissenschaften; Seidenbörse (Lonja de la Seda); Burg von Peñíscola; Burg Santa Bárbara; Naturpark Albufera.",
+    "government": "Die Generalitat Valenciana ist zuständig für Bildung, Gesundheit, Verkehr, Wirtschaft, Kultur und die Förderung der Amtssprachen."
+  },
+  "aragon": {
+    "general": "Liegt im Nordosten Spaniens. Die Hauptstadt ist Saragossa, und die Region besteht aus Huesca, Teruel und Saragossa.",
+    "nature": "Es gibt die Pyrenäen, Wälder, Flüsse und Ebenen. Besonders bekannt ist der Nationalpark Ordesa y Monte Perdido. Man kann wandern, Ski fahren, Rad fahren und klettern.",
+    "food": "Ternasco de Aragón, migas, Schinken aus Teruel und Pfirsiche aus Calanda.",
+    "language": "Kastilisch ist Amtssprache. In einigen Gebieten im Norden spricht man außerdem Aragonesisch und im Osten Katalanisch.",
+    "places": "Basilika del Pilar; Palast Aljafería; Nationalpark Ordesa; Albarracín; Mudéjar-Kunst von Teruel.",
+    "government": "Die Regierung von Aragonien ist zuständig für Bildung, Gesundheit, Landwirtschaft, Wirtschaft, Kultur und die Entwicklung ländlicher Gebiete."
+  },
+  "katalonien": {
+    "general": "Liegt im Nordosten Spaniens. Die Hauptstadt ist Barcelona, und die Region besteht aus Barcelona, Girona, Lleida und Tarragona.",
+    "nature": "Es gibt Strände, Buchten, Berge und Wälder. Besonders bekannt sind die Costa Brava, die Pyrenäen und der Nationalpark Aigüestortes. Man kann wandern, Ski fahren, Rad fahren und Wassersport treiben.",
+    "food": "Pa amb tomàquet, crema catalana, calçots con salsa romesco, escalivada und butifarra.",
+    "language": "Katalanisch und Kastilisch sind in ganz Katalonien Amtssprachen; auch das Aranesische ist in Katalonien Amtssprache, besonders im Val d'Aran.",
+    "places": "Sagrada Família; Park Güell; Girona; Römisches Amphitheater von Tarragona; Montserrat.",
+    "government": "Die Generalitat de Catalunya leitet die Gemeinschaft und ist zuständig für Bildung, Gesundheit, Verkehr, Kultur, Wirtschaft und Sprachpolitik."
+  },
+  "balearen": {
+    "general": "Die Inseln liegen im Mittelmeer. Die Hauptstadt ist Palma auf Mallorca. Die wichtigsten Inseln sind Mallorca, Menorca, Ibiza und Formentera.",
+    "nature": "Es gibt Strände, Buchten, Berge und Naturparks. Besonders bekannt sind die Serra de Tramuntana und die Buchten von Menorca. Man kann schwimmen, segeln, Kajak fahren, wandern und Rad fahren.",
+    "food": "Ensaimada, sobrasada, tumbet, caldereta de langosta und Käse aus Mahón.",
+    "language": "Katalanisch und Kastilisch sind Amtssprachen. Auf den Inseln spricht man katalanische Varietäten wie Mallorquinisch, Menorquinisch und Ibizenkisch.",
+    "places": "Kathedrale von Palma; Dalt Vila auf Ibiza; Ciutadella; Strand Ses Illetes; Drachenhöhlen (Cuevas del Drach).",
+    "government": "Die Regierung der Balearen (Govern de les Illes Balears) ist zuständig für Bildung, Gesundheit, Tourismus und Umwelt. Jede Insel hat außerdem einen Inselrat."
+  },
+  "kanaren": {
+    "general": "Die Inseln liegen im Atlantischen Ozean, nahe der Nordwestküste Afrikas. Es gibt zwei Hauptstädte: Santa Cruz de Tenerife und Las Palmas de Gran Canaria. Es sind acht Inseln: Teneriffa, Gran Canaria, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro und La Graciosa.",
+    "nature": "Es gibt Vulkane, Strände, Wälder und Berge. Besonders bekannt sind der Teide, Timanfaya, die Dünen von Corralejo und Garajonay. Man kann wandern, surfen, tauchen und Rad fahren.",
+    "food": "Papas arrugadas con mojo, gofio, ropa vieja canaria und Käse von Fuerteventura (queso majorero).",
+    "language": "Amtssprache ist Kastilisch. Das kanarische Spanisch hat eigene Merkmale und historische Einflüsse aus dem Spanisch Andalusiens und Amerikas.",
+    "places": "Nationalpark Teide; Roque Nublo; Nationalpark Timanfaya; Dünen von Maspalomas; Santa Cruz de La Palma.",
+    "government": "Die Regierung der Kanaren ist zuständig für Bildung, Gesundheit, Verkehr, Tourismus und Umwelt. Jede Insel hat außerdem einen Inselrat (Cabildo insular)."
+  },
+  "ceuta": {
+    "general": "Liegt in Nordafrika an der Straße von Gibraltar. Es ist eine spanische Autonome Stadt, umgeben von Marokko und dem Meer.",
+    "nature": "Es gibt Strände, felsige Küste und den Monte Hacho. Man kann wandern, schwimmen, tauchen und Wassersport treiben.",
+    "food": "Pinchos morunos, Couscous (cuscús), gebratener Fisch und Süßigkeiten mit Honig und Nüssen.",
+    "language": "Amtssprache ist Kastilisch. Außerdem spricht man Dariya, eine Varietät des marokkanischen Arabisch. Verschiedene kulturelle und religiöse Gemeinschaften leben nebeneinander.",
+    "places": "Königliche Mauern (Murallas Reales); Casa de los Dragones; Meerespark des Mittelmeers (Parque Marítimo del Mediterráneo); Monte Hacho; Plaza de África.",
+    "government": "Die Autonome Stadt Ceuta hat eine Versammlung (Asamblea) und einen Präsidenten. Sie nimmt eigene Aufgaben wahr und arbeitet mit der Zentralverwaltung des Staates zusammen."
+  },
+  "melilla": {
+    "general": "Liegt in Nordafrika am Mittelmeer und an der Grenze zu Marokko. Es ist eine spanische Autonome Stadt.",
+    "nature": "Es gibt Strände, Parks und Küstenbereiche. Man kann schwimmen, tauchen, Rad fahren und an der Küste spazieren gehen.",
+    "food": "Couscous (cuscús), pinchos morunos, gebratener Fisch, pastela und Süßigkeiten mit Honig und Mandeln.",
+    "language": "Amtssprache ist Kastilisch. Außerdem spricht man Dariya, eine Varietät des marokkanischen Arabisch. In der Stadt leben verschiedene Kulturen und Traditionen zusammen.",
+    "places": "Melilla la Vieja (Altstadt); Plaza de España; Palacio de la Asamblea; Hernández-Park; Museum für Archäologie und Geschichte.",
+    "government": "Die Autonome Stadt Melilla hat eine Versammlung (Asamblea) und einen Präsidenten. Sie nimmt eigene Aufgaben wahr und arbeitet mit der Zentralverwaltung des Staates zusammen."
+  }
+}
