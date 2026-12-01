@@ -69,7 +69,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--sea2);color:var(
 #title h1{margin:0;font-size:1.3rem}
 #title p{margin:2px 0 0;font-size:.82rem;color:var(--muted)}
 #title{max-width:min(24rem,calc(100% - 138px))}
-.zoomed #title,.panned #title:not(:has(#activeTask:not([hidden]))){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zoomed #title,.panned #title{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #wrap{--left:max(12px,env(safe-area-inset-left,0px));--right:max(12px,env(safe-area-inset-right,0px))}
 #title{left:var(--left);top:var(--panel-top,64px);max-width:min(22rem,calc(100% - var(--left) - var(--right)))}
 #toolbar{position:absolute;z-index:4;display:flex;justify-content:flex-end;gap:6px;top:calc(10px + env(safe-area-inset-top,0px));left:var(--left);right:var(--right);flex-wrap:wrap;pointer-events:none}
@@ -78,17 +78,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--sea2);color:var(
 #menu,#tools{top:var(--panel-top,64px);right:var(--right);z-index:5;max-height:calc(100% - var(--panel-top,64px) - 12px - env(safe-area-inset-bottom,0px))}
 #tools{position:absolute;width:min(320px,calc(100% - var(--left) - var(--right)));overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
 #tools h2{font-size:1rem;margin:0 0 8px}
-#tools p,#tools details{font-size:.86rem;margin:8px 0}
+#tools p{font-size:.86rem;margin:8px 0}
 #tools a{color:var(--accent)}
-#tools summary{cursor:pointer;padding:6px 0}
 #pan{display:flex;gap:5px;flex-wrap:wrap}
 #pan button{min-width:44px}
 #menu button{text-align:left}
 #menu small{display:block}
+.card .photo{margin:8px 0 0}.card .photo img{display:block;width:100%;height:auto;max-height:200px;object-fit:cover;border-radius:12px;background:var(--line)}.card .photo figcaption{font-size:.74rem;color:var(--muted);margin-top:4px;line-height:1.4}.card .photo figcaption a{color:inherit}
 .card .inset{color:var(--muted)}
-.card .active-task{border-top:1px solid var(--line);padding-top:6px;margin-top:8px;font-size:.86rem}
-#exerciseList{padding-left:1.25rem}
-#exerciseList li+li{margin-top:12px}
 @media(max-width:360px){#toolbar .btn{padding-inline:8px}}
 
 .btn{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));min-height:44px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;box-shadow:var(--shadow);z-index:4}
@@ -113,18 +110,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--sea2);color:var(
     <g id="world"><g id="glow"></g><g id="ext"></g><g id="frames"></g><g id="under"></g><g id="regions"></g><g id="relief"></g></g>
     <g id="labels"></g>
   </svg></div>
-  <header id="title"><h1>Spanien · <span lang="es">España</span></h1><p>Wähle eine Region auf der Karte oder in der Liste. Unter „Aufgaben“ kannst du üben.</p><p id="activeTask" lang="es" hidden></p></header>
+  <header id="title"><h1>Spanien · <span lang="es">España</span></h1><p>Wähle eine Region auf der Karte oder in der Liste.</p></header>
   <div id="toolbar">
     <button class="btn" id="back">← Übersicht</button>
     <button class="btn" id="menuBtn" aria-controls="menu" aria-expanded="false">Regionen</button>
-    <button class="btn" id="toolsBtn" aria-controls="tools" aria-expanded="false">Aufgaben</button>
+    <button class="btn" id="toolsBtn" aria-controls="tools" aria-expanded="false">Karte</button>
   </div>
   <nav id="menu" aria-label="Regionen und autonome Städte"></nav>
   <aside id="tools" aria-labelledby="toolsTitle" hidden>
-    <h2 id="toolsTitle">Aufgaben und Kartensteuerung</h2>
-    <p>Suche die Region auf der Karte oder in der zweisprachigen Liste. Antworte auf Spanisch und prüfe dann deine Lösung.</p>
-    <ol id="exerciseList"></ol>
-    <button class="chip" id="clearTask" hidden>Aufgabe beenden</button>
+    <h2 id="toolsTitle">Kartensteuerung</h2>
     <p><strong>Karte verschieben</strong></p>
     <div id="pan" role="group" aria-label="Karte verschieben">
       <button class="chip" data-x="-1" data-y="0" aria-label="Nach Westen">←</button>
@@ -169,6 +163,34 @@ const LESSON = {
   ceuta: ["Ceuta", "Ceuta es una ciudad autónoma española en el norte de África. Está junto al estrecho de Gibraltar."],
   melilla: ["Melilla", "Melilla es una ciudad autónoma española en el norte de África. Está junto al mar Mediterráneo."],
 };
+// Fotos von Wikimedia Commons: [Dateiname auf Commons, Bildbeschreibung (es)]. Urheber und Lizenz stehen auf der verlinkten Bildseite.
+const PHOTOS = {
+  galicien: ["2010-Catedral de Santiago de Compostela-Galicia (Spain) 4.jpg", "Catedral de Santiago de Compostela"],
+  asturien: ["LAGOS DE COVADONGA.jpg", "Lagos de Covadonga"],
+  kantabrien: ["Bisonte de Altamira.jpg", "Bisonte de la Cueva de Altamira"],
+  baskenland: ["Guggenheim museum Bilbao.jpg", "Museo Guggenheim de Bilbao"],
+  navarra: ["Bardenas Reales.jpg", "Bardenas Reales"],
+  larioja: ["CVNE bodega Imperial 2.jpg", "Bodega en Haro"],
+  castleon: ["Acueducto de Segovia 01.jpg", "Acueducto de Segovia"],
+  aragon: ["Basílica de Nuestra Señora del Pilar.jpg", "Basílica del Pilar de Zaragoza"],
+  katalonien: ["Sagrada Familia 01.jpg", "Sagrada Familia en Barcelona"],
+  madrid: ["Palacio Real de Madrid - 21.jpg", "Palacio Real de Madrid"],
+  castmancha: ["CASAS COLGADAS CUENCA 0019.jpg", "Casas Colgadas de Cuenca"],
+  extremadura: ["Teatro romano de Mérida.jpg", "Teatro romano de Mérida"],
+  valencia: ["Ciudad de las Artes y las Ciencias, Valencia.jpg", "Ciudad de las Artes y las Ciencias"],
+  murcia: ["Fachada catedral murcia.jpg", "Catedral de Murcia"],
+  andalusien: ["Alhambra - Granada.jpg", "La Alhambra de Granada"],
+  balearen: ["Dalt Vila 004.JPG", "Dalt Vila en Ibiza"],
+  kanaren: ["Roques de García, Parque Nacional del Teide, Santa Cruz de Tenerife, España, 2012-12-16, DD 15.jpg", "Roques de García en el Parque Nacional del Teide"],
+  ceuta: ["Murallas Reales, Ceuta, España, 2015-12-10, DD 09.JPG", "Murallas Reales de Ceuta"],
+  melilla: ["Melilla la vieja.JPG", "Melilla la Vieja"],
+};
+function photoHTML(id){
+  const p=PHOTOS[id]; if(!p)return "";
+  const [file,alt]=p, enc=encodeURIComponent(file);
+  return `<figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${enc}?width=800" alt="${alt}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
+    <figcaption>${alt} · Bildquelle: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g,"_"))}" target="_blank" rel="noopener">Wikimedia Commons</a> (Urheber und Lizenz dort)</figcaption></figure>`;
+}
 let REGION_INFO={};
 fetch("./region-info.json").then(r=>{if(!r.ok)throw Error("No se pudo cargar la información");return r.json()})
   .then(data=>{REGION_INFO=data;if(selected)select(selected);})
@@ -176,38 +198,6 @@ fetch("./region-info.json").then(r=>{if(!r.ok)throw Error("No se pudo cargar la 
 const NS="http://www.w3.org/2000/svg", $=id=>document.getElementById(id);
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
 const svg=$("map"), wrap=$("wrap"), gR=$("regions"), gL=$("labels"), card=$("card"), list=$("menu"), tip=$("tip");
-const exercises=[
-  ["Busca Andalucía. ¿Cuál es su capital?","La capital de Andalucía es Sevilla."],
-  ["¿Dónde está Galicia?","Galicia está en el noroeste de España."],
-  ["Busca Canarias. ¿Cuáles son sus dos capitales?","Las capitales de Canarias son Las Palmas de Gran Canaria y Santa Cruz de Tenerife."],
-];
-let activeTask="";
-for(const [index,[question,answer]] of exercises.entries()){
-  const item=document.createElement("li");
-  const questionId=`question-${index+1}`;
-  item.innerHTML=`<p id="${questionId}" lang="es">${question}</p>
-    <button class="chip" aria-describedby="${questionId}">Auf der Karte suchen</button>
-    <details lang="es"><summary aria-describedby="${questionId}">Ver solución</summary><p>${answer}</p></details>`;
-  item.querySelector("button").onclick=()=>{
-    setTask(question);
-    setTools(false);
-    $("menuBtn").focus();
-  };
-  $("exerciseList").append(item);
-}
-function setTask(question){
-  activeTask=question;
-  const intro=$("activeTask");
-  intro.textContent=question; intro.hidden=!question;
-  $("clearTask").hidden=!question;
-  if(selected)showTask();
-}
-function showTask(){
-  const note=card.querySelector(".active-task");
-  note.textContent=activeTask;
-  note.hidden=!activeTask;
-}
-$("clearTask").onclick=()=>{setTask("");$("toolsBtn").focus()};
 const toolbar=$("toolbar");
 function positionPanels(){wrap.style.setProperty("--panel-top",toolbar.offsetTop+toolbar.offsetHeight+8+"px")}
 new ResizeObserver(positionPanels).observe(toolbar);
@@ -357,9 +347,9 @@ function select(id){
   ].filter(([,value])=>value).map(([heading,value])=>`<section class="region-info"><h3>${heading}</h3><p>${value}</p></section>`).join("");
   card.innerHTML=`<div lang="es"><span class="tag">${cities.length?"Comunidad autónoma":"Ciudad autónoma"}</span>
     <h2 id="region-name"><span class="dot" aria-hidden="true" style="background:${r.color}"></span>${name}</h2>
+    ${photoHTML(id)}
     <section class="region-info"><h3>Información general</h3><p>${text}</p></section>
-    ${official}${capital}${others}${sections}</div>${inset}<p lang="es" class="active-task" hidden></p>`;
-  showTask();
+    ${official}${capital}${others}${sections}</div>${inset}`;
   card.hidden=false; card.scrollTop=0; placeCard();
   const bx=boxFor(id); mark(id,bx[2]/cw());
   wrap.classList.add("dim","zoomed"); animateTo(bx);
